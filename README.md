@@ -21,13 +21,19 @@ A raw confidence threshold can therefore behave inconsistently across scenes, li
 
 For each pixel \((u,v)\), TrustDepth-3D will estimate:
 
-$$
-p_{\mathrm{bad}}(u,v)=
+```math
+p_{\mathrm{bad}}(u, v)
+=
 P\!\left(
-\left|\log d_{\mathrm{pred}}(u,v)-\log d_{\mathrm{gt}}(u,v)\right|
->\log(1.25)
+\left|
+\log d_{\mathrm{pred}}(u, v)
+-
+\log d_{\mathrm{gt}}(u, v)
+\right|
+>
+\log(1.25)
 \right).
-$$
+```
 
 During deployment, ground-truth depth is **not** used. It is used only to fit and evaluate the calibration model on development data.
 
