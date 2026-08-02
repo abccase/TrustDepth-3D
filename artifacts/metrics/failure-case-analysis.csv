@@ -1,0 +1,9 @@
+category,sequence,frame,delta_ause,diagnostic_labels,panel_path
+improvement,freiburg3_walking_xyz,1341846320.357889891,-0.1034721179349312,motion blur; depth boundary,artifacts/figures/day27/failure-cases/01-improvement-freiburg3_walking_xyz-1341846320.357889891.png
+improvement,freiburg3_walking_xyz,1341846320.863887072,-0.0805472880429477,motion blur; depth boundary,artifacts/figures/day27/failure-cases/02-improvement-freiburg3_walking_xyz-1341846320.863887072.png
+improvement,freiburg3_walking_xyz,1341846319.286593914,-0.0755815256654661,motion blur; depth boundary,artifacts/figures/day27/failure-cases/03-improvement-freiburg3_walking_xyz-1341846319.286593914.png
+near_tie,freiburg3_long_office_household,1341848021.487905979,-0.00008245264963961663,depth boundary,artifacts/figures/day27/failure-cases/04-near_tie-freiburg3_long_office_household-1341848021.487905979.png
+near_tie,freiburg3_sitting_static,1341845706.563559055,0.00004556394435709793,depth boundary,artifacts/figures/day27/failure-cases/05-near_tie-freiburg3_sitting_static-1341845706.563559055.png
+regression,freiburg3_long_office_household,1341848027.711025953,0.0100344211457738,textureless; TTA pseudo-consistency,artifacts/figures/day27/failure-cases/06-regression-freiburg3_long_office_household-1341848027.711025953.png
+regression,freiburg3_long_office_household,1341848003.142626047,0.0115486849390107,textureless; TTA pseudo-consistency,artifacts/figures/day27/failure-cases/07-regression-freiburg3_long_office_household-1341848003.142626047.png
+regression,freiburg3_long_office_household,1341848052.914694071,0.0170108942528204,textureless; TTA pseudo-consistency,artifacts/figures/day27/failure-cases/08-regression-freiburg3_long_office_household-1341848052.914694071.png

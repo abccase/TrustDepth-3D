@@ -1,0 +1,14 @@
+# Third-party notice
+
+TrustDepth-3D includes original code released under the MIT License in
+`LICENSE`. This license does not apply to UniDepth material.
+
+[UniDepth](https://github.com/lpiccinelli-eth/UniDepth) code and pretrained
+weights are subject to the upstream Creative Commons Attribution-
+NonCommercial 4.0 International (CC BY-NC 4.0) license. Their use,
+redistribution, and attribution must comply with that upstream license,
+including its non-commercial restriction.
+
+The TUM RGB-D SLAM benchmark data is provided separately by the Technical
+University of Munich Computer Vision Group. It is not covered by the
+TrustDepth-3D MIT License and is not redistributed in this repository.

@@ -1,0 +1,35 @@
+{
+  "config_path": "configs/base.yaml",
+  "config_sha256": "03116db8d2fe061f06a52407070b5804e7c7fa896956c629172111d6b2671b3a",
+  "feature_names": [
+    "raw_risk",
+    "raw_percentile",
+    "tta_log_std"
+  ],
+  "frozen_date": "2026-08-01",
+  "method_name": "proposed-logistic",
+  "model_path": "artifacts/models/ablations/ablation-3.joblib",
+  "model_sha256": "90fe8ab649cbdd04f98e65294d437e558bf83af7605a7505223ea3e5b289805d",
+  "refit_after_freeze_permitted": false,
+  "risk_threshold_strategy": {
+    "label_threshold": 0.22314355131420976,
+    "ordering": "descending risk for removal",
+    "retained_coverages": [
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.5
+    ],
+    "score": "predicted bad-depth probability"
+  },
+  "schema_version": 1,
+  "selection": "corrected three-feature train-only logistic model",
+  "sensitivity_registry_path": "artifacts/models/sensitivity-registry.json",
+  "sensitivity_registry_sha256": "b30f05b890c3199997bf6103046649116720371341141df4d28da69c5307cf2c",
+  "test_split_used": false,
+  "training_table_path": "artifacts/cache/train-features.parquet",
+  "training_table_sha256": "5ff5aa4b7900317fb63975ebd27d9e1d690920a43649ce8df4bb9c09ca54e1d2",
+  "validation_bootstrap_path": "artifacts/metrics/validation-bootstrap.json",
+  "validation_goal_path": "artifacts/metrics/validation-goal.json"
+}

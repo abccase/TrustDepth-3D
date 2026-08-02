@@ -1,0 +1,23 @@
+seed: 20260727
+device: cuda
+model:
+  repo_id: lpiccinelli/unidepth-v2-vits14
+  batch_size: 1
+  dtype: float16
+  base_resolution_level: 5
+  tta_resolution_levels: [3, 7]
+data:
+  root: data/raw/tum
+  frame_interval_s: 0.5
+  max_pixels_per_frame: 4096
+  min_depth_m: 0.3
+  max_depth_m: 8.0
+  max_rgb_depth_delta_s: 0.02
+  max_rgb_pose_delta_s: 0.02
+label:
+  log_error_threshold: 0.22314355131420976
+evaluation:
+  ece_bins: 15
+  coverages: [1.0, 0.9, 0.8, 0.7, 0.5]
+  voxel_size_m: 0.02
+  point_threshold_m: 0.05

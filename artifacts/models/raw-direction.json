@@ -1,0 +1,8 @@
+{
+  "direction_multiplier": 1,
+  "p_value": 0.0,
+  "samples": 2125824,
+  "spearman_rho": 0.13799784470035015,
+  "split": "train",
+  "weak_direction": false
+}

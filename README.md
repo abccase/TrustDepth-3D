@@ -1,183 +1,133 @@
 # TrustDepth-3D
 
-[![Status](https://img.shields.io/badge/status-under%20active%20development-orange)](#project-status)
-[![Upstream](https://img.shields.io/badge/upstream-UniDepthV2-blue)](https://github.com/lpiccinelli-eth/UniDepth)
-[![License](https://img.shields.io/badge/license-CC--BY--NC--4.0-lightgrey)](LICENSE)
+**Calibrated bad-depth probabilities and reliability-aware 3D filtering for frozen UniDepthV2.**
 
-**TrustDepth-3D** is a research-oriented fork of [UniDepth](https://github.com/lpiccinelli-eth/UniDepth) for reliable monocular 3D perception.
+TrustDepth-3D converts UniDepthV2's image-relative confidence into cross-frame bad-depth probabilities and uses them to reject unreliable 3D points without retraining the foundation model.
 
-The project studies a practical question: *when should a robot trust a foundation model's metric-depth prediction?* Its goal is to convert image-relative depth confidence into a calibrated, cross-frame probability that a depth estimate is unreliable, then use that probability to suppress risky 3D points.
+UniDepthV2 already predicts metric depth and a useful confidence ordering, but its official confidence contract is relative within one input rather than an absolute probability. TrustDepth-3D keeps the upstream model and depth values frozen, fits a small train-only calibrator, and evaluates whether its probabilities improve 2D reliability and downstream point-cloud filtering. On three held-out TUM RGB-D sequences, the proposed method reaches macro AUROC `0.731466`, ECE `0.080200`, and 80%-coverage 3D precision/F-score `0.486028/0.434235`. The result is deliberately mixed: TTA-only ranks errors slightly better, while the proposed method calibrates probabilities substantially better.
 
-> **Project status — under active development.**  
-> This repository currently contains the upstream UniDepth codebase. TrustDepth-3D modules, experiment scripts, trained calibrators, quantitative tables, and videos are planned work and are **not yet implemented or reported**.
+[Final results](artifacts/reports/final-results.md) · [Technical report](docs/report/trustdepth3d_report.md) · [75-second demo](artifacts/reports/trustdepth3d-demo.mp4) · [Reproduction protocol](docs/protocol.md)
 
 ## Motivation
 
-UniDepthV2 provides monocular metric depth, predicted camera intrinsics, 3D points, and a pixel-level confidence output. However, its confidence is intended primarily as a relative ranking within an individual input image; it is not, by itself, a cross-image error probability.
+The [official UniDepthV2 documentation](https://github.com/lpiccinelli-eth/UniDepth/blob/main/assets/docs/V2_README.md) defines confidence as estimated scale-invariant log error and says it is a ranking relative within one input, without absolute probabilistic meaning. That is useful for ordering pixels inside one image, but it does not directly answer a cross-frame decision such as “is this pixel's depth likely to be wrong by more than 25%?”
 
-A raw confidence threshold can therefore behave inconsistently across scenes, lighting conditions, and depth ranges. TrustDepth-3D will evaluate that limitation explicitly and add a lightweight calibration layer—without retraining the UniDepth backbone.
+TrustDepth-3D studies that gap. A pixel is labeled bad when its absolute log-depth error exceeds `log(1.25)`. A frozen logistic calibrator estimates `p_bad` from training sequences only. Test data is never used to select features, fit a model, or choose a threshold.
 
-## Planned method
+## Method
 
-For each pixel \((u,v)\), TrustDepth-3D will estimate:
-
-```math
-p_{\mathrm{bad}}(u, v)
-=
-P\!\left(
-\left|
-\log d_{\mathrm{pred}}(u, v)
--
-\log d_{\mathrm{gt}}(u, v)
-\right|
->
-\log(1.25)
-\right).
+```mermaid
+flowchart LR
+    RGB[RGB frame] --> U[Frozen UniDepthV2]
+    U --> D[Metric depth]
+    U --> C[Raw confidence]
+    RGB --> T[Flip + resolution TTA]
+    D --> F[Six pixel features]
+    C --> F
+    T --> F
+    F --> P[Train-only logistic calibrator]
+    P --> R[p_bad]
+    D --> K[Optional risk-based point rejection]
+    R --> K
+    K --> V[Deterministic voxel fusion]
 ```
 
-During deployment, ground-truth depth is **not** used. It is used only to fit and evaluate the calibration model on development data.
+The deployable feature vector contains no ground-truth value:
 
-The planned pipeline is:
+| Feature | Purpose |
+|---|---|
+| `raw_risk` | UniDepthV2 confidence after a train-only direction decision |
+| `raw_percentile` | within-frame rank that removes arbitrary image-level scale |
+| `tta_log_std` | log-depth disagreement across flip and resolution perturbations |
+| `rgb_grad` | image-boundary context |
+| `depth_log_grad` | predicted depth-discontinuity context |
+| `log_depth` | range context |
 
-1. Run frozen **UniDepthV2 ViT-S** to obtain metric depth, intrinsics, 3D points, and raw confidence.
-2. Run lightweight test-time augmentations (horizontal flip and resolution variants).
-3. Measure prediction disagreement and combine it with image and depth cues.
-4. Fit a lightweight, sequence-disjoint calibrator (Logistic Regression as the primary model; Isotonic Regression as a baseline).
-5. Produce a per-pixel risk map and reliable-point mask.
-6. Filter or weight back-projected points before multi-frame 3D fusion.
+Validation froze the first three features for the proposed logistic model. Five methods are compared: raw confidence, raw percentile, TTA-only, isotonic raw calibration, and proposed logistic calibration. Risk scores only order optional rejection; they never modify predicted depth.
 
-The initial feature set is deliberately small and interpretable:
+## Dataset protocol
 
-- UniDepth raw confidence;
-- flip-consistency disagreement;
-- multi-resolution disagreement;
-- image-edge strength;
-- predicted depth range;
-- local depth gradient.
+Experiments use the official [TUM RGB-D SLAM benchmark](https://cvg.cit.tum.de/data/datasets/rgbd-dataset). Sequences, rather than neighboring frames, are split to prevent trajectory leakage:
 
-UniDepth remains frozen throughout the main study. The project does not claim to improve the underlying depth prediction itself; it evaluates whether unreliable predictions can be identified and excluded more honestly.
+| Split | Sequences |
+|---|---|
+| Debug | `freiburg1_xyz` |
+| Train | `freiburg1_desk`, `freiburg1_room`, `freiburg2_xyz`, `freiburg2_desk` |
+| Validation | `freiburg1_360`, `freiburg2_desk_with_person` |
+| Test | `freiburg3_long_office_household`, `freiburg3_sitting_static`, `freiburg3_walking_xyz` |
 
-## Evaluation plan
+The held-out test comparison contains 275 sampled frames and 1,126,400 evaluated pixels. The one-shot test lock, model hashes, source hashes, and exact split protocol are retained under `artifacts/`.
 
-The primary quantitative protocol will use public RGB-D sequences (initially TUM RGB-D) with **sequence-level** train/validation/test splits to prevent adjacent-frame leakage.
+## Results
 
-| Category | Planned metrics |
-| --- | --- |
-| Depth quality | AbsRel, RMSE, \(\delta_1\) |
-| Bad-depth identification | AUROC, AUPRC |
-| Uncertainty ranking | AUSE and sparsification curves |
-| Probability calibration | ECE and Brier score |
-| 3D reconstruction | outlier rate, precision, recall, F-score |
-| Engineering cost | inference FPS, P95 latency, peak GPU memory |
+Macro means across the three test sequences are shown below. Higher is better for AUROC/AUPRC; lower is better for AURC/AUSE/ECE/Brier. Bold marks the best value in this fixed table, not a broader benchmark claim.
 
-The following comparisons are pre-planned:
+| Method | AUROC ↑ | AUPRC ↑ | AURC ↓ | AUSE ↓ | ECE ↓ | Brier ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| raw-confidence | 0.626666 | 0.252211 | 0.102279 | 0.057864 | 0.432240 | 0.366801 |
+| raw-percentile | 0.626699 | 0.253751 | 0.102310 | 0.057895 | 0.378650 | 0.309364 |
+| tta-only | **0.752411** | **0.428081** | **0.091845** | **0.047430** | 0.380799 | 0.289768 |
+| isotonic-raw | 0.612469 | 0.241524 | 0.105681 | 0.061265 | **0.080053** | 0.117660 |
+| proposed-logistic | 0.731466 | 0.410946 | 0.091938 | 0.047523 | 0.080200 | **0.108237** |
 
-| Method | Description |
-| --- | --- |
-| `all-points` | Keep all predicted 3D points. |
-| `raw-confidence` | Threshold UniDepth's raw confidence directly. |
-| `tta-only` | Use only test-time prediction disagreement. |
-| `normalized-raw` | Normalize raw confidence independently per image. |
-| `proposed` | Combine raw confidence, consistency cues, and calibrated risk. |
+Source: [`artifacts/metrics/test-methods.csv`](artifacts/metrics/test-methods.csv), rows `split=test, aggregation=macro_mean`. Isotonic has a slightly lower ECE than proposed (`0.080053` versus `0.080200`), while proposed has the best Brier score. The preregistered whole-sequence bootstrap finds proposed-minus-TTA AUSE `+0.000093`, with a 95% interval crossing zero, and ECE `-0.300600`, with its interval entirely below zero. We therefore claim better calibration, not better ranking.
 
-No numerical result is claimed until the complete protocol has run on held-out sequences.
+At 80% target point coverage, the proposed method trades recall for higher precision:
 
-## Project status
+| Method | Coverage | Precision ↑ | Recall ↑ | F-score ↑ |
+|---|---:|---:|---:|---:|
+| all-points | 1.0 | 0.323431 | 0.610123 | 0.414615 |
+| tta-only | 0.8 | 0.467658 | **0.435874** | **0.439336** |
+| proposed-logistic | 0.8 | **0.486028** | 0.417299 | 0.434235 |
 
-| Milestone | Status |
-| --- | --- |
-| Fork UniDepth and define the research protocol | Complete |
-| Verify the UniDepthV2 ViT-S baseline | Planned |
-| Build TUM RGB-D data and metric pipeline | Planned |
-| Characterize raw-confidence reliability | Planned |
-| Implement TTA features and calibration baselines | Planned |
-| Fuse confidence-filtered 3D points | Planned |
-| Run ablations and publish reproducible artifacts | Planned |
+Source: [`artifacts/metrics/test-pointclouds.csv`](artifacts/metrics/test-pointclouds.csv), macro rows using a 2 cm voxel and 5 cm match threshold. At full coverage, base and proposed depth are exactly equal over 62,951,062 valid pixels: AbsRel `0.125357`, RMSE `0.699272 m`, and δ1 `0.867178`.
 
-Progress is executed in gated stages. Each stage must produce logs, verification evidence, and a short status report before moving on to the next stage.
+On an RTX 3060 Laptop GPU, base level-5 inference averages `44.337 ms`; four-pass TTA averages `174.603 ms`, followed by `55.719 ms` feature construction and `9.337 ms` calibration on CPU. This implementation is an offline reliability study, not a real-time system.
 
-## Quick start: upstream baseline
+## Reproduction
 
-Until TrustDepth-3D-specific code is added, use the upstream UniDepth workflow to verify the baseline environment.
+Requirements are Python 3.11, the pinned UniDepth submodule, and a CUDA-capable host for inference. Clone recursively or initialize the existing checkout:
 
 ```bash
-git clone https://github.com/abccase/TrustDepth-3D.git
-cd TrustDepth-3D
-
-python -m venv .venv
-source .venv/bin/activate
-
-pip install -e . --extra-index-url https://download.pytorch.org/whl/cu118
-python scripts/demo.py
+git submodule update --init --recursive
+python3.11 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+make doctor
+make test
 ```
 
-The upstream project documents Linux, Python 3.10+, and CUDA 11.8+ as tested guidance. See the [UniDepth installation instructions](https://github.com/lpiccinelli-eth/UniDepth#installation) for CUDA, xFormers, and optional evaluation-extension details.
+Place or symlink the TUM sequences under `data/raw/tum/`. The split names must match `configs/splits/tum_rgbd.yaml`.
 
-> The initial development target is a laptop GPU. If the ViT-S baseline exceeds available memory, reduce inference resolution and keep batch size at one; do not silently substitute a larger backbone.
+```bash
+# Complete 52-frame smoke workflow, including UniDepth base/TTA inference.
+make reproduce-debug
 
-## Planned repository additions
+# Rebuild models, validation figures, 3D metrics, report, and manifest from
+# existing frozen feature tables and point clouds; no UniDepth inference.
+make reproduce-results
 
-The following paths describe the intended TrustDepth-3D layer. They are not present yet.
+# Optional: resample and infer every frozen split before rebuilding results.
+make reproduce-from-data
 
-```text
-trustdepth/
-  data/              # RGB-D sequence adapters and sequence-level splits
-  inference/         # frozen UniDepthV2 export and TTA inference
-  features/          # confidence, disagreement, edge, and depth features
-  calibration/       # logistic and isotonic calibration baselines
-  fusion/            # risk-aware point filtering and multi-frame fusion
-  evaluation/        # depth, calibration, ranking, and 3D metrics
-configs/              # fixed experiment configurations
-scripts/              # reproducible dataset, inference, and evaluation entry points
-results/              # generated artifacts; large assets remain untracked
+# Regenerate canonical publication tables and the English report.
+MPLCONFIGDIR=artifacts/cache/matplotlib .venv/bin/td3d publish-results
+
+# Rebuild the deterministic 75-second H.264 demo.
+bash scripts/make_demo_video.sh
 ```
 
-## Fork relationship
+On the reference 6 GiB RTX 3060 Laptop GPU, `reproduce-debug` took 70 seconds cold and 2 seconds with all 7/7 stage manifests reused. Allow roughly 1 GiB of additional cache. `reproduce-results` is CPU-heavy because it recomputes point-cloud nearest-neighbor metrics; allow 5–10 minutes and less than 1 GiB. `reproduce-from-data` can take hours and should have at least 30 GiB free in addition to the roughly 12 GiB dataset.
 
-| Component | Responsibility |
-| --- | --- |
-| [UniDepth](https://github.com/lpiccinelli-eth/UniDepth) | Upstream model, pretrained weights, depth/intrinsics/point inference, and original training/evaluation infrastructure. |
-| TrustDepth-3D | Planned reliability calibration, risk-aware 3D filtering, sequence-disjoint evaluation, and reproducible experimental analysis. |
+Stage reuse requires exact input/output SHA-256 matches. Existing files alone never authorize a skip, and any failed stage stops before downstream reports are written. The debug train/validation aliases are smoke-test views of one sequence and have no scientific status.
 
-This repository is a research fork, not an official UniDepth release. Please direct upstream-model bugs and feature requests to the [UniDepth repository](https://github.com/lpiccinelli-eth/UniDepth/issues).
+## Scope and limitations
 
-## Reproducibility principles
+- Quantitative evidence is limited to indoor TUM RGB-D sequences.
+- 3D fusion uses ground-truth intrinsics and poses to isolate depth filtering.
+- Four-pass TTA substantially increases latency.
+- Calibration may degrade under sensor or domain shift.
+- Dynamic World 2 is not quantitatively evaluated because this project has no ground-truth depth for it.
 
-- Freeze the UniDepth backbone for the main experiments.
-- Fit calibration models only on training sequences.
-- Select methods and thresholds only on validation sequences.
-- Keep held-out test sequences untouched until the final evaluation.
-- Record model revision, configuration, data split, latency, and GPU memory for every reported result.
-- Report negative results and failed ablations rather than silently removing them.
+## Attribution and license
 
-## License
-
-This repository inherits the upstream [CC BY-NC 4.0 license](LICENSE). Please review its non-commercial terms before using or redistributing the code.
-
-## Acknowledgements
-
-TrustDepth-3D is built on the excellent [UniDepth](https://github.com/lpiccinelli-eth/UniDepth) project by Luigi Piccinelli and collaborators. We thank the original authors for releasing their code and pretrained models.
-
-## Citation
-
-TrustDepth-3D does not yet have a paper or citable technical report. If this repository helps your work, please cite the upstream UniDepth publications:
-
-```bibtex
-@inproceedings{piccinelli2024unidepth,
-  title     = {UniDepth: Universal Monocular Metric Depth Estimation},
-  author    = {Piccinelli, Luigi and Yang, Yung-Hsu and Sakaridis, Christos and Segu, Mattia and Li, Siyuan and Van Gool, Luc and Yu, Fisher},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  year      = {2024}
-}
-
-@misc{piccinelli2025unidepthv2,
-  title         = {UniDepthV2: Universal Monocular Metric Depth Estimation Made Simpler},
-  author        = {Piccinelli, Luigi and Sakaridis, Christos and Yang, Yung-Hsu and Segu, Mattia and Li, Siyuan and Abbeloos, Wim and Van Gool, Luc},
-  year          = {2025},
-  eprint        = {2502.20110},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  url           = {https://arxiv.org/abs/2502.20110}
-}
-```
-
+Original TrustDepth-3D code is released under the [MIT License](LICENSE). The bundled [UniDepth](https://github.com/lpiccinelli-eth/UniDepth) submodule, code, and pretrained weights are separately licensed upstream under CC BY-NC 4.0; the MIT License does not cover them and their non-commercial conditions still apply. TUM RGB-D data remains governed by the benchmark provider's terms. See [NOTICE](NOTICE) before using or redistributing third-party material.

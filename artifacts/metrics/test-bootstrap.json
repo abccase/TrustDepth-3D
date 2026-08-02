@@ -1,0 +1,23 @@
+{
+  "baseline": "tta-only",
+  "metrics": {
+    "AUSE": {
+      "ci95_lower": -0.005655237791499998,
+      "ci95_upper": 0.0046788571873000034,
+      "mean_difference": 9.26808469000016e-05
+    },
+    "ECE": {
+      "ci95_lower": -0.4009530558204,
+      "ci95_upper": -0.23687342021519997,
+      "mean_difference": -0.30059971650986667
+    }
+  },
+  "proposed": "proposed-logistic",
+  "samples": 2000,
+  "seed": 20260727,
+  "sequences": [
+    "freiburg3_long_office_household",
+    "freiburg3_sitting_static",
+    "freiburg3_walking_xyz"
+  ]
+}

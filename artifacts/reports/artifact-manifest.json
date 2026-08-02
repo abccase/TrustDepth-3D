@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "artifacts": [
+    {
+      "kind": "file",
+      "path": "LICENSE",
+      "sha256": "1fc1c387ccfe26af058af21653d877eb11a3b3f3b0f67f77623631484a076d3c",
+      "size_bytes": 1083
+    },
+    {
+      "kind": "file",
+      "path": "Makefile",
+      "sha256": "3ee660d49d018bf3da83b0d12b4a167f9941a8d30de07fc25c40bb558d1255b5",
+      "size_bytes": 435
+    },
+    {
+      "kind": "file",
+      "path": "NOTICE",
+      "sha256": "18f2f80486b8270dc934d6cd6d53951feb2e3ce7cd34fc4fd5727f35fdaa3d9b",
+      "size_bytes": 693
+    },
+    {
+      "kind": "file",
+      "path": "README.md",
+      "sha256": "dc725417f61e855993272e98c7eefd30a758cb7c8f02aab142915d0791e095a8",
+      "size_bytes": 8620
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/env/unidepth-commit.txt",
+      "sha256": "9226de099d6ed2e1b2f58fdb4ff2c7ca440ea519fa6d89a5c383873286a95622",
+      "size_bytes": 41
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/figures/day15-17/freiburg1_xyz-1305031102.175304-features.png",
+      "sha256": "7cdbd2edd867fc3136975eb41a833e5e09b2e69c1a874ad077bec7207225f514",
+      "size_bytes": 1037217
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/figures/day21/test-methods/proposed-logistic/pooled.png",
+      "sha256": "abb3600782a20bea7b5459fff9f299ba3e4c4a763196836220c71703c981d953",
+      "size_bytes": 52727
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/figures/day24/fr3-sitting-static-gt-base-open3d.png",
+      "sha256": "a3ae1cef43384ff136fbd79f22b990b8140004221b2c8771c3c2be7e750ed131",
+      "size_bytes": 820931
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/figures/day25/macro-precision-recall-coverage.png",
+      "sha256": "dd021e4b6870145fa616100c72c449b2563303b7323448631a92e688417dc14a",
+      "size_bytes": 109356
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/figures/day26/feature-ablation.png",
+      "sha256": "8631c74e900940a83b929ccb7589eb562ef63227348d03fa878fde02b055318a",
+      "size_bytes": 117728
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/figures/day27/failure-cases/01-improvement-freiburg3_walking_xyz-1341846320.357889891.png",
+      "sha256": "c8237663733bd143ee64a8c37ed11104b6f534639b526faf29b763675765187b",
+      "size_bytes": 707152
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/figures/day27/failure-cases/08-regression-freiburg3_long_office_household-1341848052.914694071.png",
+      "sha256": "6927f9af4a6e762289925290772262937f72d3240f27171c6a7d0e8bb18b5c3f",
+      "size_bytes": 881993
+    },
+    {
+      "kind": "csv",
+      "path": "artifacts/metrics/failure-case-analysis.csv",
+      "sha256": "a22479d948ee08bda83a93b3a75140316e100e03bab87da4dfc253ff278d691c",
+      "size_bytes": 1758
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/metrics/final-source-snapshot.digest",
+      "sha256": "8d0fc2e14e062c0e51a6cc311d699af0be583a2b9940eeb7ced7f867ea8d6fd1",
+      "size_bytes": 113
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/metrics/final-source-snapshot.sha256",
+      "sha256": "88556b6b1c4d11573967f048ada07acbfd86f3543bd30ac80ab67d418e06fee0",
+      "size_bytes": 9607
+    },
+    {
+      "kind": "csv",
+      "path": "artifacts/metrics/runtime.csv",
+      "sha256": "635854f050a0429907be1d4df652c449cead2c842bf0c6a28981b92d078c934f",
+      "size_bytes": 31474
+    },
+    {
+      "kind": "json",
+      "path": "artifacts/metrics/test-bootstrap.json",
+      "sha256": "4ccdbb45ce43540560b84d70c3986bbc279d2485eb37b3984ab1df0b42981bb9",
+      "size_bytes": 542
+    },
+    {
+      "kind": "json",
+      "path": "artifacts/metrics/test-depth-invariance.json",
+      "sha256": "52de7c33402a63f5e5d074d149f203fc3225770dfaf6ff59d76f893e818b6273",
+      "size_bytes": 1888
+    },
+    {
+      "kind": "csv",
+      "path": "artifacts/metrics/test-methods.csv",
+      "sha256": "6b51d36d48bd43306c1a27fad3be6480afd2c7741509fc5e4b9442232b7615b6",
+      "size_bytes": 2025
+    },
+    {
+      "kind": "csv",
+      "path": "artifacts/metrics/test-per-sequence.csv",
+      "sha256": "0bd42dc21dcef99843b8613654efa4fd233831a6eb7e43f6fd7e3bc8db9451f6",
+      "size_bytes": 2217
+    },
+    {
+      "kind": "csv",
+      "path": "artifacts/metrics/test-pointclouds.csv",
+      "sha256": "01e723e305b7dbad4763171796a6c94e11e9375bd982a76446334c012f4c38eb",
+      "size_bytes": 14514
+    },
+    {
+      "kind": "csv",
+      "path": "artifacts/metrics/test-sensitivity.csv",
+      "sha256": "c361d2211a149cb240d1854d54eb32f4fc06c72d0464b10060f29cd81aab4230",
+      "size_bytes": 28995
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/models/ablations/ablation-1.joblib",
+      "sha256": "0e7762ef8c74adbe794dbe001160f8de7305c3b89ec09d1cc7b553d545f976d8",
+      "size_bytes": 1742
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/models/ablations/ablation-2.joblib",
+      "sha256": "648bd1e238d07c0816eeeeafa1743319e22c78788f061f9e84ae3b5227068184",
+      "size_bytes": 1806
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/models/ablations/ablation-3.joblib",
+      "sha256": "90fe8ab649cbdd04f98e65294d437e558bf83af7605a7505223ea3e5b289805d",
+      "size_bytes": 1838
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/models/ablations/ablation-4.joblib",
+      "sha256": "d2ec89db5cc1fb92e32d4a607ea36901f5a3e23edcdc0bba1b37d768321617df",
+      "size_bytes": 1886
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/models/ablations/ablation-5.joblib",
+      "sha256": "13f3bcca53db40bf0002d01d253114936eb7793b43602616e5ff39baddf62928",
+      "size_bytes": 1918
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/models/ablations/ablation-6.joblib",
+      "sha256": "f8b8b939d692b21a0ef91eccc35fecb9337743373260bc88e3c2cba6ba231e45",
+      "size_bytes": 1982
+    },
+    {
+      "kind": "json",
+      "path": "artifacts/models/frozen-method.json",
+      "sha256": "8064d94324cb6af30e780d51a41a587bcfd1464df9288b62372d485f956290f9",
+      "size_bytes": 1338
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/models/isotonic-raw.joblib",
+      "sha256": "d39625276d0ce90bf6f1c5ae97be600ba6f30a38fb38e67102fd4030d7ae3fe4",
+      "size_bytes": 4254
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/models/proposed-logistic.joblib",
+      "sha256": "8665e3342af49cea129a28568daf67e52a1e58748d14b8f4c45139b4d7b79844",
+      "size_bytes": 1989
+    },
+    {
+      "kind": "json",
+      "path": "artifacts/models/raw-direction.json",
+      "sha256": "a570ac701d5ae580ea6734f204354b27bf7f9772a09c2284a9e4eca6b99c5077",
+      "size_bytes": 158
+    },
+    {
+      "kind": "json",
+      "path": "artifacts/pointclouds/test/manifest.json",
+      "sha256": "23f1555eb2bad9a5cd1de05341aa5e9565da9cbeb3b6b6dbeef984f13497867f",
+      "size_bytes": 92917
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/reports/ablation-summary.md",
+      "sha256": "651c39d32aae16b79a942d451812f22d996d5b785b2c09f7b19c6c2a78af6e8e",
+      "size_bytes": 4869
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/reports/email-summary.md",
+      "sha256": "791cabddbac83cc1b692c0d43a0bf39438ab9c7caaf90e13c88f79ae8ab712ac",
+      "size_bytes": 1119
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/reports/failure-cases.md",
+      "sha256": "931aca6d7a0ea6d89c4b403286659a7311a8d81dba6f2a316dbd4d1251874682",
+      "size_bytes": 4117
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/reports/final-audit.md",
+      "sha256": "e75a06e4bc0138cdddbdbd516836ab90ab378e1562fedce6d4a2bcf46a4db4aa",
+      "size_bytes": 3586
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/reports/final-results.md",
+      "sha256": "1cf7de291e561e702f210736f81190af984826886f8f90a05e8985749cb2c53e",
+      "size_bytes": 2983
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/reports/m4-3d-evaluation.md",
+      "sha256": "a5095323d65728f3fc095c9b8725a48bbae31a79633bcbf965721dfff7d68cbb",
+      "size_bytes": 4924
+    },
+    {
+      "kind": "file",
+      "path": "artifacts/reports/trustdepth3d-demo.mp4",
+      "sha256": "3e4b41671496d27259fff9bf8e46651b1ead7cf934b1cc82c36023c958b69da0",
+      "size_bytes": 952814
+    },
+    {
+      "kind": "file",
+      "path": "configs/base.yaml",
+      "sha256": "03116db8d2fe061f06a52407070b5804e7c7fa896956c629172111d6b2671b3a",
+      "size_bytes": 509
+    },
+    {
+      "kind": "file",
+      "path": "configs/splits/tum_rgbd.yaml",
+      "sha256": "68490673d5068397e3583e568e9d46e2db7dee9b181c1b0e1edee46c65b2cb0a",
+      "size_bytes": 265
+    },
+    {
+      "kind": "file",
+      "path": "docs/protocol.md",
+      "sha256": "90b801eb2098356f552931d9e459ff1735652a4c7ad0374084f83b42b27252fa",
+      "size_bytes": 4720
+    },
+    {
+      "kind": "file",
+      "path": "docs/report/trustdepth3d_report.md",
+      "sha256": "fc2c6a81168e93732d69d86180864d7c518e27a51e9bc40a7d1296d0f3e939d9",
+      "size_bytes": 15691
+    },
+    {
+      "kind": "file",
+      "path": "pyproject.toml",
+      "sha256": "3a8739731cd420881a95e370eab5f5284f6fb18a9005001d60932fd09b83af1b",
+      "size_bytes": 870
+    },
+    {
+      "kind": "file",
+      "path": "scripts/download_tum.py",
+      "sha256": "4610488a0b78313bb36c6f73ea4177432b61f9a8a49685db70cde48e70d89ec3",
+      "size_bytes": 1836
+    },
+    {
+      "kind": "file",
+      "path": "scripts/make_demo_video.sh",
+      "sha256": "5e7c7cd67f12b9c0197e7a5503eb04dd98fa7b9ceba35414bdfdf3a1c269779a",
+      "size_bytes": 5537
+    },
+    {
+      "kind": "file",
+      "path": "scripts/run_all.sh",
+      "sha256": "934c1c6add9e96647e59749b37d052fb9e7c8a8ec253e1cd5bbf34f2ab7559bb",
+      "size_bytes": 18527
+    }
+  ]
+}

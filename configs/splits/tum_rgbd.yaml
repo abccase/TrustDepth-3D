@@ -1,0 +1,14 @@
+debug:
+  - freiburg1_xyz
+train:
+  - freiburg1_desk
+  - freiburg1_room
+  - freiburg2_xyz
+  - freiburg2_desk
+validation:
+  - freiburg1_360
+  - freiburg2_desk_with_person
+test:
+  - freiburg3_long_office_household
+  - freiburg3_sitting_static
+  - freiburg3_walking_xyz

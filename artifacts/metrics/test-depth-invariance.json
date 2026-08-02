@@ -1,0 +1,69 @@
+{
+  "base": {
+    "__global__": {
+      "abs_rel": 0.12535735459563382,
+      "delta1": 0.8671777133799585,
+      "frames": 275,
+      "rmse_m": 0.699271831565356,
+      "valid_pixels": 62951062
+    },
+    "freiburg3_long_office_household": {
+      "abs_rel": 0.11864326618906086,
+      "delta1": 0.8680015139274451,
+      "frames": 171,
+      "rmse_m": 0.4126091388618718,
+      "valid_pixels": 43497461
+    },
+    "freiburg3_sitting_static": {
+      "abs_rel": 0.08792770109849062,
+      "delta1": 0.9148613404858212,
+      "frames": 47,
+      "rmse_m": 1.057715436660768,
+      "valid_pixels": 9576155
+    },
+    "freiburg3_walking_xyz": {
+      "abs_rel": 0.19121222862890053,
+      "delta1": 0.8173207932495911,
+      "frames": 57,
+      "rmse_m": 1.1322666278240825,
+      "valid_pixels": 9877446
+    }
+  },
+  "coverage": 1.0,
+  "depth_source": "frozen tta-v1/base_l5 prediction",
+  "exact_equal": true,
+  "proposed": {
+    "__global__": {
+      "abs_rel": 0.12535735459563382,
+      "delta1": 0.8671777133799585,
+      "frames": 275,
+      "rmse_m": 0.699271831565356,
+      "valid_pixels": 62951062
+    },
+    "freiburg3_long_office_household": {
+      "abs_rel": 0.11864326618906086,
+      "delta1": 0.8680015139274451,
+      "frames": 171,
+      "rmse_m": 0.4126091388618718,
+      "valid_pixels": 43497461
+    },
+    "freiburg3_sitting_static": {
+      "abs_rel": 0.08792770109849062,
+      "delta1": 0.9148613404858212,
+      "frames": 47,
+      "rmse_m": 1.057715436660768,
+      "valid_pixels": 9576155
+    },
+    "freiburg3_walking_xyz": {
+      "abs_rel": 0.19121222862890053,
+      "delta1": 0.8173207932495911,
+      "frames": 57,
+      "rmse_m": 1.1322666278240825,
+      "valid_pixels": 9877446
+    }
+  },
+  "proposed_depth_operation": "identity; risk scores only order optional removal",
+  "schema_version": 1,
+  "split": "test",
+  "test_split_used_for_fit": false
+}
